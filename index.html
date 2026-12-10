@@ -62,19 +62,40 @@ tr:nth-child(even) {
     <hr>
 
     <h3 id="Introduction">Introduction</h3>
-    <p>Introduction goes here.</p>
+    <p id="Introduction_InText">Introduction goes here.</p>
 
     <hr>
 
     <h3 id="Analysis">Analysis and Discussion</h3>
-    <p>Analysis and Discussion goes here.</p>
+    <p id="Analysis_InText">Analysis and Discussion goes here.</p>
 
     <hr>
 
     <h3 id="References">References</h3>
-    <p>References go here.</p>
+    <p><a href="https://www.imax.com/">IMAX official website</a></p>
 
     <hr>
+<p id=totalWordCount"></p>
+    <hr>
+<script>
+  function displayWordcount(sectionId) {
+    const text = document.getElementById(sectionId).textContent;
+    const wordArray = text.trim().split(/\s+/).filter(Boolean);
+    const wordCount = wordArray.length;
+    return wordCount;
+  }
+
+  function displayTotalWordCount() {
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+
+    const totalWordCount = IntroductionCount + AnalysisCount;
+
+    document.getElementById("totalWordCount").innerText = "Total word count: " + totalWordCount;
+  }
+
+  window.addEventListener("load", displayTotalWordCount);
+</script>
   </body>
 </html>
       
