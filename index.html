@@ -28,6 +28,7 @@ tr:nth-child(even) {
     </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
   </head>
   <body style="background-color:#FFFFFF;margin-left:50px;">
 
@@ -63,7 +64,7 @@ tr:nth-child(even) {
 
     <h3 id="Introduction">Introduction</h3>
     <p id="Introduction_InText">IMAX film projection is a large-format cinematic technology designed to provide greater image detail and a more immersive viewing experience than conventional film projection. Unlike the 35mm film projection that is traditionally used in cinema, IMAX uses 
-70mm film transported horizontally, with each frame spanning 15 perforations (small holes along the edges of the film used to control its movement). This format is also known as 15/70, and it provides an image area about 8.3 times larger than conventional 35mm film (Science Museum Group, n.d.).
+70mm film transported horizontally, with each frame spanning 15 perforations (small holes along the edges of the film used to control its movement). This format is also known as 15/70, and it provides an image area about 8.3 times larger than conventional 35mm film <a href="#ref1">(Science Museum Group, n.d.)</a>
 However, the increased frame size introduces significant engineering challenges. Transporting film at 24 frames per second requires precise control of its acceleration and movement to prevent damage, whilst also maintaining image stability and managing the heat generated during projection. These challenges have led to the development of innovative mechanical and thermal systems.
 This article investigates the challenges associated with IMAX film projection and evaluates the innovations developed to overcome them. It will focus on the Rolling-Loop mechanism, Image Stability and Thermal Management.  
 </p>
@@ -119,27 +120,59 @@ This article investigates the challenges associated with IMAX film projection an
   </tr>
 </table>
 
-<p>Source: ShowTrak (n.d.); velocities calculated by the author.</p>
+<p>Source: <a href="#ref4">ShowTrak (n.d.)</a>; velocities calculated by the author.</p>
+  <div id="chart_div" style="width:600px; height:400px;"></div>
+
+<p><b>Figure 1:</b> Comparison of average film transport velocities at 24 fps (author's calculations).</p>
+
+<script type="text/javascript">
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
+
+function drawChart() {
+    var data = new google.visualization.DataTable();
+
+    data.addColumn('string', 'Film Format');
+    data.addColumn('number', 'Velocity');
+
+    data.addRows([
+        ['Conventional 35mm', 0.456],
+        ['IMAX 70mm', 1.71]
+    ]);
+
+    var options = {
+        title: 'Comparison of Film Transport Velocities',
+        hAxis: {title: 'Film Format'},
+        vAxis: {title: 'Average Velocity (m/s)', minValue: 0},
+        legend: {position: 'none'}
+    };
+
+    var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
+
+    chart.draw(data, options);
+}
+</script>
+  
   <p>The calculations show that IMAX film travels 3.75 times faster than conventional 35mm film at the same frame rate. This creates a greater challenge when controlling the acceleration and deceleration of the film. Excessive mechanical forces could damage the perforations or cause the film to tear. Therefore, an alternative film transport mechanism is required.</p>
 <h4><b>The Rolling-Loop Mechanism</b></h4>
   <p>The rolling-loop mechanism was introduced to transport large-format film more smoothly and reduce the risk of mechanical damage. The system consists of a rotor (a rotating circular component) and a stator (a stationary component), which together guide the film through the projector.</p>
-  <p>The rotor contains several gaps that allow the film to form loops as it rotates. Each loop gradually increases in size as it approaches the projection aperture, where light passes through the film. After passing this point, the loop gradually decreases in size as the film leaves the mechanism (Shaw, Maxwell and Smith, 1991).</p>
-  <p>Another Important feature is the deceleration unit, which uses synchronised pins to slow the film before it reaches the projection aperture (Shaw, Maxwell and Smith, 1991).</p>
+  <p>The rotor contains several gaps that allow the film to form loops as it rotates. Each loop gradually increases in size as it approaches the projection aperture, where light passes through the film. After passing this point, the loop gradually decreases in size as the film leaves the mechanism <a href="#ref3">(Shaw, Maxwell and Smith, 1991)</a></p>
+  <p>Another Important feature is the deceleration unit, which uses synchronised pins to slow the film before it reaches the projection aperture <a href="#ref3">(Shaw, Maxwell and Smith, 1991)</a></p>
   <p>This reduces the impact forces acting on the perforations and therefore reduces the risk of damage. The main advantage of this mechanism is that it allows film to enter and leave the system continuously while individual frames remain stationary during projection. However, the system requires precise synchronization between its mechanical components, increasing its complexity.</p>
 
 <h4><b>Image Stability and Precision</b></h4>
   <p>Due to the size of an IMAX cinema screen, even movements across tiny sections of the frame are far more noticeable to the audience than conventional cinema screens. Therefore, each frame must be positioned accurately to maintain a stable and focused image.</p>
-  <p>IMAX projectors use four fixed registration pins that engage with the film perforations, ensuring that each frame is correctly aligned. A vacuum system is also used to hold the film against a surface known as a field flattener, preventing unwanted movement during projection (Sørensen, 1997).</p>
+  <p>IMAX projectors use four fixed registration pins that engage with the film perforations, ensuring that each frame is correctly aligned. A vacuum system is also used to hold the film against a surface known as a field flattener, preventing unwanted movement during projection <a href="#ref5">(Sørensen, 1997)</a></p>
   <p>The combination of these two systems allows the projector to maintain a consistent image position and focus. This shows the importance of mechanical precision in achieving the desired visual performance.</p>
 
 <h4><b>Thermal Management</b></h4>
-  <p>Another engineering challenge associated with IMAX film projection is the amount of heat generated by the light source. To illuminate such a large screen, some IMAX projectors use a 15kW xenon lamp, which requires an effective cooling system (Sørensen, 1997).</p>
+  <p>Another engineering challenge associated with IMAX film projection is the amount of heat generated by the light source. To illuminate such a large screen, some IMAX projectors use a 15kW xenon lamp, which requires an effective cooling system <a href="#ref5">(Sørensen, 1997)</a></p>
   <p>A water-cooling system is used to transfer thermal energy away from the lamp, preventing overheating. Excessive temperatures could also cause thermal expansion of some components, which could affect their alignment and precision.</p>
   <p>Although water cooling allows the projector to operate at high power, it requires additional equipment and maintenance. This demonstrates the engineering trade-off between achieving high image brightness and maintaining reliable operating conditions.</p>
 
   <h4><b>Engineering Limitations and Conclusion</b></h4>
   <p>So, despite its advantages, IMAX film projection has many drawbacks when it comes to its designability and execution. The rolling-loop mechanism requires precise synchronisation between moving parts, increasing the complexity of the projector and its maintenance. The large film format and cooling equipment also take up space, which is important for many cinemas trying to adapt to newer cinematic innovations. </p>
-  <p>For example, a 1982 IMAX projector weighed approximately 900kg without its lamp housing, demonstrating the substantial installation requirements of the system (Science Museum Group, n.d.).</p>
+  <p>For example, a 1982 IMAX projector weighed approximately 900kg without its lamp housing, demonstrating the substantial installation requirements of the system <a href="#ref1">(Science Museum Group, n.d.)</a></p>
   <p>However, the registration pins, vacuum positioning, water cooling system and especially the innovative rolling-loop mechanism demonstrate how mechanical engineering can overcome the challenges of large-format film projection. 
      Although these innovations increase the complexity of the system, they allow IMAX to achieve greater image stability and operational reliability.</p>
 
