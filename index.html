@@ -225,7 +225,7 @@ function drawChart() {
     <hr>
 <script>
   function displayWordCount(sectionId) {
-    const text = document.getElementById(sectionId).textContent;
+    const text = document.getElementById(sectionId).innerText;
     const wordArray = text.trim().split(/\s+/).filter(Boolean);
     const wordCount = wordArray.length;
     return wordCount;
